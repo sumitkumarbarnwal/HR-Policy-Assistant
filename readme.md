@@ -960,3 +960,8 @@ The most important design principle is **accuracy over guessing**.
 The assistant must use verified policy information and authorized tool results. When the required information is unavailable, it must clearly communicate that limitation instead of inventing an answer.
 
 **Final Goal:** Build a reliable, secure, and explainable HR Policy Assistant using Python, FastAPI, PostgreSQL, pgvector, LangChain, LLMs, and Streamlit.
+
+
+
+
+###dummy
