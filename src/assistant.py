@@ -25,13 +25,13 @@ class IntentClassification(BaseModel):
     )
 
 
-# 1. Initialize embedding model
+#Initialize embedding model
 embedding_model = HuggingFaceEmbeddings(
     model_name="sentence-transformers/all-MiniLM-L6-v2"
 )
 
 
-# 2. Initialize LLM
+# Initialize LLM ho raha hai 
 llm = ChatGroq(
     model="openai/gpt-oss-120b",
     temperature=0,
@@ -44,7 +44,7 @@ intent_llm = llm.with_structured_output(
     IntentClassification
 )
 
-
+# is function se check kar rahe hai ki employee ka question kis category me aata hai
 def classify_intent(question):
 
     classification_prompt = f"""
@@ -69,7 +69,7 @@ def classify_intent(question):
 
 
 
-# 3. Create RAG prompt
+# rag prompt template banaya hai jisme system aur human messages define kiye hai
 prompt = ChatPromptTemplate.from_messages([
     (
         "system",
@@ -102,7 +102,7 @@ Retrieved policy context:
 ])
 
 
-# 4. Create RAG answer function
+# 4. aha hum employee ke question ka answer generate kar rahe hai using RAG approach
 def ask_hr_assistant(
     question,
     office,
@@ -113,7 +113,7 @@ def ask_hr_assistant(
 
     try:
 
-        # Retrieve relevant policy chunks
+        # aha hum hybrid search kar rahe hai using both keyword and vector search
         results = hybrid_search(
             question=question,
             model=embedding_model,
@@ -126,7 +126,7 @@ def ask_hr_assistant(
         if not results:
             return "I could not find relevant information in the available HR policies. Please contact the HR team."
 
-        # Prepare context for LLM
+        # aha hum context prepare kar rahe hai for the RAG model using the retrieved results
         context = ""
 
         for result in results:
@@ -140,7 +140,7 @@ def ask_hr_assistant(
 --------------------------------
 """
 
-        # Generate answer
+        # aha hum RAG model ko invoke kar rahe hai to generate the answer using the prepared context and employee question
         chain = prompt | llm
 
         response = chain.invoke({
@@ -154,7 +154,7 @@ def ask_hr_assistant(
         conn.close()
 
 
-# 5. Test the assistant
+# aha hum test kar rahe hai ki employee ke questions ka intent kya hai using the classify_intent function
 if __name__ == "__main__":
 
     test_questions = [

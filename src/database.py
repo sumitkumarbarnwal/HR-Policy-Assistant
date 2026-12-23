@@ -48,7 +48,7 @@ def store_policy_chunks():
 
         with conn.cursor() as cur:
 
-            # Avoid duplicate records during re-ingestion
+            # Aha hum policy_chunks table ko clear kar rahe hai before inserting new chunks
             cur.execute("DELETE FROM policy_chunks")
 
             for chunk, vector in zip(chunks, vectors):

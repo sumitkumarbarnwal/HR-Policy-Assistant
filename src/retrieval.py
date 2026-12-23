@@ -167,9 +167,10 @@ def hybrid_search(
     )
 """
 
+
     with conn.cursor() as cur:
 
-        # 1. Keyword search
+        #  Keyword search kar rahe hai aha 
         cur.execute(
             f"""
             SELECT id
@@ -188,7 +189,7 @@ def hybrid_search(
 
         keyword_results = cur.fetchall()
 
-        # 2. Vector search
+        #  Vector search is happeining here 
         cur.execute(
             f"""
             SELECT id
@@ -202,7 +203,7 @@ def hybrid_search(
 
         vector_results = cur.fetchall()
 
-        # 3. Reciprocal Rank Fusion
+        #  Reciprocal Rank Fusion iska matlab hai ki dono search results ko combine kar rahe hai ranking ke liye
         rrf_scores = {}
         k = 60
 
@@ -218,7 +219,7 @@ def hybrid_search(
                 rrf_scores.get(chunk_id, 0) + 1 / (k + rank)
             )
 
-        # 4. Sort by RRF score
+        #Sort kar rahe hai RRF score ke basis pe 
         ranked_ids = sorted(
             rrf_scores,
             key=rrf_scores.get,
@@ -228,7 +229,7 @@ def hybrid_search(
         if not ranked_ids:
             return []
 
-        # 5. Fetch final results
+        # ab aha hum Final results fetch kar rahe hain
         cur.execute(
             """
             SELECT id, content, source, version,
