@@ -1,0 +1,13 @@
+employee_id,name,email,phone,office,employee_type,grade,manager_id,casual_left,sick_left,earned_left,optional_holidays_left,joined_on
+E1001,Asha Raman,asha@nimbus.example,+91 9447712782,Chennai,full_time,G2,E1010,6,8,11.5,2,2024-07-10
+E1002,Karthik Iyer,karthik@nimbus.example,+91 9177777868,Chennai,full_time,G3,E1010,10,5,4,1,2023-06-19
+E1003,Priya Nair,priya@nimbus.example,+91 9162275869,Bengaluru,full_time,G1,E1011,2,8,18,2,2024-01-11
+E1004,Rahul Menon,rahul@nimbus.example,+91 9565623510,Bengaluru,full_time,G4,E1012,9,7,22.5,0,2026-02-13
+E1005,Divya S,divya@nimbus.example,+91 9197402358,Chennai,intern,intern,E1002,2,4,0,1,2026-01-19
+E1006,Arjun Kumar,arjun@nimbus.example,+91 9232931336,Bengaluru,intern,intern,E1003,1,3,0,1,2024-01-19
+E1007,Meera Krishnan,meera@nimbus.example,+91 9728720317,Chennai,full_time,G2,E1010,0,6,3,2,2026-01-13
+E1008,Vikram Rao,vikram@nimbus.example,+91 9150017772,Bengaluru,full_time,G3,E1011,7,8,9,1,2024-05-16
+E1009,Sneha Pillai,sneha@nimbus.example,+91 9254892713,Chennai,intern,intern,E1002,3,4,0,0,2023-05-18
+E1010,Ramesh Babu,ramesh@nimbus.example,+91 9976309003,Chennai,full_time,G4,,10,8,15,2,2024-02-19
+E1011,Lakshmi Prasad,lakshmi@nimbus.example,+91 9713326042,Bengaluru,full_time,G4,,8,8,12,2,2024-06-11
+E1012,Farhan Ali,farhan@nimbus.example,+91 9688136138,Bengaluru,full_time,G4,,10,6,26,1,2023-01-19
