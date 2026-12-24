@@ -2,6 +2,7 @@
 from pathlib import Path
 import re
 
+
 from langchain_community.document_loaders import (
     PyPDFLoader,
     Docx2txtLoader,
@@ -12,8 +13,6 @@ from langchain_community.document_loaders import (
 BASE_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = BASE_DIR / "data" / "policies"
 
-
-# Extract version and effective date
 
 def extract_metadata(doc):
 
@@ -42,7 +41,7 @@ def extract_metadata(doc):
     return doc
 
 
-# Add policy applicability metadata
+
 
 def add_policy_metadata(doc):
 
@@ -50,7 +49,7 @@ def add_policy_metadata(doc):
 
     # Default values
     doc.metadata["office"] = ["Chennai", "Bengaluru"]
-    doc.metadata["employee_type"] = ["permanent", "intern"]
+    doc.metadata["employee_type"] = ["full_time", "intern"]
 
     if source == "Leave_Policy_v1_2025.pdf":
         doc.metadata["office"] = None
@@ -146,6 +145,19 @@ if __name__ == "__main__":
         print("Employee type:", doc.metadata["employee_type"])
         print("Content preview:", doc.page_content[:10000], "...")
         print("-" * 50)
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -5,10 +5,11 @@ import os
 import psycopg
 from dotenv import load_dotenv
 from pgvector.psycopg import register_vector
+from psycopg.types.json import Jsonb
 
 load_dotenv()
 
-from ingestion import load_documents
+from src.ingestion import load_documents
 
 
 def split_documents(documents):
@@ -49,6 +50,70 @@ def get_connection():
     register_vector(conn)
 
     return conn
+
+def ingest_policy_documents():
+
+    documents = load_documents()
+
+    chunks = split_documents(documents)
+
+    model, vectors = generate_embeddings(chunks)
+
+    conn = get_connection()
+
+    try:
+        with conn.cursor() as cur:
+
+            # Replace existing policy chunks with freshly ingested data
+            cur.execute("DELETE FROM policy_chunks")
+
+            for chunk, vector in zip(chunks, vectors):
+
+                metadata = chunk.metadata
+
+                cur.execute(
+                    """
+                    INSERT INTO policy_chunks (
+                        content,
+                        source,
+                        doc_id,
+                        version,
+                        effective_date,
+                        office,
+                        employee_type,
+                        page,
+                        embedding
+                    )
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    """,
+                    (
+                        chunk.page_content,
+                        metadata.get("source"),
+                        metadata.get("doc_id"),
+                        metadata.get("version"),
+                        metadata.get("effective_date"),
+                        Jsonb(metadata["office"]) if metadata.get("office") is not None else None,
+                        Jsonb(metadata["employee_type"]) if metadata.get("employee_type") is not None else None,
+                        metadata.get("page"),
+                        vector
+                    )
+                )
+
+        conn.commit()
+
+        return {
+            "success": True,
+            "documents": len(documents),
+            "chunks": len(chunks),
+            "message": "Policy documents ingested successfully."
+        }
+
+    except Exception:
+        conn.rollback()
+        raise
+
+    finally:
+        conn.close()
 
 
 
@@ -293,3 +358,30 @@ if __name__ == "__main__":
         print(result["content"])
 
     conn.close()
+
+
+
+
+    question = "What is the effective date of the latest leave policy?"
+    results = hybrid_search(
+        question=question,
+        model=model,
+        conn=conn,
+        office="Chennai",
+        employee_type="Full-time",
+        top_k=10
+    )
+
+    for result in results:
+
+        print("\n" + "=" * 60)
+        print("SOURCE:", result["source"])
+        print("CHUNK ID:", result["id"])
+        print("RRF SCORE:", result["rrf_score"])
+        print("=" * 60)
+
+        print(result["content"])
+
+    conn.close()
+
+
